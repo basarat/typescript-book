@@ -5,6 +5,50 @@
 
 ## Freshness
 
+### What is Structural Typing?
+
+Structural typing is a type system in which TypeScript checks whether an object has the required properties and compatible types, rather than checking the object's name or where it was declared.
+
+For example:
+
+```ts
+function logName(person: { name: string }) {
+    console.log(person.name);
+}
+
+const user = { name: "Alice", age: 30 };
+
+logName(user); // Okay
+```
+
+The `user` object contains both `name` and `age`, but it can still be passed to `logName` because it has the required `name` property with the correct type.
+
+### What is Freshness?
+
+Freshness, also known as excess property checking, is an additional check TypeScript performs on fresh object literals. It helps catch unexpected or misspelled properties when an object literal is passed directly to a function or assigned to a type.
+
+For example:
+
+```ts
+function logName(person: { name: string }) {
+    console.log(person.name);
+}
+
+// Error: 'age' is an excess property here.
+logName({ name: "Bob", age: 30 });
+```
+
+However, passing an existing variable works:
+
+```ts
+const user = { name: "Bob", age: 30 };
+
+logName(user); // Okay
+```
+
+**Remember:** Structural typing checks whether the required properties are present and compatible. Freshness adds an extra check for unexpected properties in fresh object literals. It does not mean that TypeScript generally prohibits objects from having additional properties.
+
+
 TypeScript provides a concept of **Freshness** (also called *strict object literal checking*) to make it easier to type check object literals that would otherwise be structurally type compatible.
 
 Structural typing is *extremely convenient*. Consider the following piece of code. This allows you to *very conveniently* upgrade your JavaScript to TypeScript while still preserving a level of type safety:
