@@ -101,15 +101,17 @@ Notes:
 
 ### Example async
 
-Jest has built-in async/await support. e.g.
+The `sum` function above is synchronous. To test a promise, wrap its result in `Promise.resolve` and await it before making the assertion.
 
-```js
-test('basic',async () => {
-  expect(sum()).toBe(0);
+```ts
+const sumAsync = (...values: number[]) => Promise.resolve(sum(...values));
+
+test('basic', async () => {
+  expect(await sumAsync()).toBe(0);
 });
 
 test('basic again', async () => {
-  expect(sum(1, 2)).toBe(3);
+  expect(await sumAsync(1, 2)).toBe(3);
 }, 1000 /* optional timeout */);
 ```
 
