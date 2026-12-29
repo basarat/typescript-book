@@ -46,11 +46,12 @@ interface Point {
 }
 
 class MyPoint implements Point {
-    x: number; y: number; // Same as Point
+    x = 0;
+    y = 0;
 }
 ```
 
-Basically in the presence of that `implements`, any changes in that external `Point` interface will result in a compile error in your code base so you can easily keep it in sync:
+The initializers give each instance numeric `x` and `y` properties, even with `strictPropertyInitialization` enabled. If `Point` gains a required `z` property, `implements` tells us to update the class:
 
 ```ts
 interface Point {
@@ -59,7 +60,8 @@ interface Point {
 }
 
 class MyPoint implements Point { // ERROR : missing member `z`
-    x: number; y: number;
+    x = 0;
+    y = 0;
 }
 ```
 
