@@ -289,6 +289,10 @@ type FormState =
   & { [fieldName: string]: FieldState }
 ```
 
+Why not use `FieldState | boolean` for the index signature? That would let *any* field be a boolean. For example, `{ isValid: true, email: false }` would be accepted, and you would have to narrow `form["email"]` before reading its `value`.
+
+The intersection keeps the declared type of `isValid` and the type of an indexed lookup separate. TypeScript doesn't reduce the whole intersection to `never` here. It checks an object literal against both parts, and a boolean `isValid` fails the index signature.
+
 Note that even though you can declare it to model existing JavaScript, you cannot create such an object using TypeScript:  
 
 ```ts
