@@ -151,7 +151,7 @@ bas = bar = foo;
 
 ### Types of arguments
 
-`bivariant` : This is designed to support common event handling scenarios
+With `strictFunctionTypes` disabled, TypeScript checks function parameters bivariantly. The following event handling example relies on that behavior.
 
 ```ts
 /** Event Hierarchy */
@@ -178,7 +178,7 @@ addEventListener(EventType.Mouse, (e: number) => console.log(e));
 
 Also makes `Array<Child>` assignable to `Array<Base>` (covariance) as the functions are compatible. Array covariance requires all `Array<Child>` functions to be assignable to `Array<Base>` e.g. `push(t:Child)` is assignable to `push(t:Base)` which is made possible by function argument bivariance.
 
-**This can be confusing for people coming from other languages** who would expect the following to error but will not in TypeScript:
+Enable [`strictFunctionTypes`](https://www.typescriptlang.org/tsconfig/strictFunctionTypes.html) (included in `strict`) to check function parameters contravariantly. This check applies to function types such as the ones below. Method declarations like `Array.push` retain bivariant parameter checking.
 
 ```ts
 /** Type Hierarchy */
@@ -189,8 +189,8 @@ interface Point3D { x: number; y: number; z: number; }
 let iTakePoint2D = (point: Point2D) => { /* do something */ }
 let iTakePoint3D = (point: Point3D) => { /* do something */ }
 
-iTakePoint3D = iTakePoint2D; // Okay : Reasonable
-iTakePoint2D = iTakePoint3D; // Okay : WHAT
+iTakePoint3D = iTakePoint2D; // OK: every Point3D has x and y
+iTakePoint2D = iTakePoint3D; // Error with strictFunctionTypes: a Point2D can lack z
 ```
 
 ## Enums
